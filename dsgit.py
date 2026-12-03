@@ -1,3 +1,4 @@
+
 # BIBLIOTHEQUE INTELLIGENTE
 
 # 1. DONNEES DE DEMONSTRATION
@@ -114,14 +115,62 @@ def rechercher():
         print("Aucun resultat trouve")
 
 
-# 5. QUITTER
+# 5. MODIFIER UN LIVRE
+
+def modifier_livre():
+
+    id_livre = int(input("ID du livre a modifier : "))
+
+    for livre in livres:
+
+        if livre["id"] == id_livre:
+
+            print("Livre trouve !")
+
+            livre["titre"] = input("Nouveau titre : ")
+            livre["auteur"] = input("Nouvel auteur : ")
+            livre["categorie"] = input("Nouvelle categorie : ")
+            livre["annee"] = int(input("Nouvelle annee : "))
+            total = int(input("Nouveau nombre d'exemplaires : "))
+
+            if total < 0:
+                print("Quantite invalide")
+                return
+
+            livre["total"] = total
+
+            print("Livre modifie avec succes !")
+            return
+
+    print("Livre introuvable !")
+
+
+# 6. SUPPRIMER UN LIVRE
+
+def supprimer_livre():
+
+    id_livre = int(input("ID du livre a supprimer : "))
+
+    for livre in livres:
+
+        if livre["id"] == id_livre:
+
+            livres.remove(livre)
+
+            print("Livre supprime avec succes !")
+            return
+
+    print("Livre introuvable !")
+
+
+# 7. QUITTER
 
 def quitter():
 
     print("Au revoir !")
 
 
-# 6. MENU PRINCIPAL
+# 8. MENU PRINCIPAL
 
 while True:
 
@@ -132,6 +181,8 @@ while True:
     print("1. Ajouter un livre")
     print("2. Afficher les livres")
     print("3. Rechercher un livre")
+    print("4. Modifier un livre")
+    print("5. Supprimer un livre")
     print("0. Quitter")
 
     choix = input("\nVotre choix : ")
@@ -144,6 +195,12 @@ while True:
 
     elif choix == "3":
         rechercher()
+
+    elif choix == "4":
+        modifier_livre()
+
+    elif choix == "5":
+        supprimer_livre()
 
     elif choix == "0":
         quitter()
